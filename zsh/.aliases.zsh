@@ -10,9 +10,12 @@ function nvim() {
 }
 
 alias vi='nvim'
-alias mv='mv -iv'
-alias rm='rm -iv'
-alias cp='cp -iv'
+# Coding agents cannot answer interactive prompts in shell commands.
+if [[ -z "$CLAUDECODE" && -z "$CODEX_CI" ]]; then
+  alias mv='mv -iv'
+  alias rm='rm -iv'
+  alias cp='cp -iv'
+fi
 alias scp='scp -C'
 alias ls='eza'
 alias l='eza -l --git'
