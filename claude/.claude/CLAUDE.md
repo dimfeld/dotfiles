@@ -4,6 +4,7 @@
 - If you use `proofshot` or other tools, always check if the dev server is running first before you tell proofshot to
   run it, or deliberately choose a non-default port. Otherwise this interferes with the existing server and messes things up. Proofshot is also very bad at properly shutting down the
   dev servers that it starts.
+- Let tests and checks run until they exit, even when they produce no output for several minutes. Do not interrupt them unless the user asks you to stop or you have evidence that the process is stuck; report the evidence before stopping it.
 
 ## Source Control
 
