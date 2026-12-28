@@ -7,7 +7,7 @@ const models = {
   luna: 'gpt-6-luna',
 } as const;
 
-const efforts = ['low', 'medium', 'high', 'xhigh', 'max'] as const;
+const efforts = ['low', 'medium', 'high', 'xhigh', 'max', 'persistent'] as const;
 
 type ModelName = keyof typeof models;
 type Effort = (typeof efforts)[number];
@@ -15,13 +15,14 @@ type Effort = (typeof efforts)[number];
 const usage = `Usage: cx <model> <effort> [codex arguments...]
        cx <model-prefix><effort-prefix> [codex arguments...]
 
-Models:  sol, terra, luna
-Efforts: low, medium, high, xhigh, max
+Models:  astra, sol, terra, luna
+Efforts: low, medium, high, xhigh, max, persistent (astra only)
 
 Examples:
   cx sol high
   cx s h
   cx sh
+  cx ap
   cx tx --resume`;
 
 function uniquePrefix<T extends string>(input: string, choices: readonly T[]): T | undefined {
@@ -79,6 +80,11 @@ if (args.length === 0 || args[0] === '-h' || args[0] === '--help') {
 }
 
 const { model, effort, codexArgs } = parseSelection(args);
+if (effort === 'persistent' && model !== 'astra') {
+  console.error(`cx: persistent effort is only available with astra, not ${model}`);
+  process.exit(2);
+}
+
 const codexPath = Bun.which('codex');
 
 if (!codexPath) {
@@ -94,7 +100,8 @@ if (gitRootResult.success) {
   process.chdir(new TextDecoder().decode(gitRootResult.stdout).trim());
 }
 
-const serviceTier = model === 'sol' ? 'ultrafast' : 'fast';
+const serviceTier =
+  effort === 'persistent' ? 'default' : model === 'sol' ? 'ultrafast' : 'fast';
 
 process.execve(
   codexPath,
