@@ -146,7 +146,7 @@ function claudecwd() {
   # printf '\e[?1004l';
 }
 
-alias claude="claudeprj --model opus"
+alias claude="claudeprj --model claude-opus-5-5"
 alias claudef="claudeprj --model fable --effort low"
 alias claudes="claudeprj --model sonnet"
 alias claudeh="claudeprj --model haiku"
